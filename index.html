@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تحدي Transmission Media</title>
+<meta name="claude:search" content="An interactive quiz on network transmission media: twisted pair, coaxial, fiber optics and wireless. Questions are in English with Egyptian Arabic explanations, including scenarios, calculations, diagrams, matching by choice and ordering, plus a short summary.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#eef3f7;--card:#fff;--ink:#132a3e;--mute:#566b7d;--line:#cbd8e2;--a:#1668b8;--o:#d96c0b;--g:#178a55;--r:#c3343c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1c28;--card:#182a3a;--ink:#e8f1f8;--mute:#9fb3c4;--line:#31485c;--a:#64aef0;--o:#f5a04f;--g:#55cf93;--r:#f47b82}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1c28;--card:#182a3a;--ink:#e8f1f8;--mute:#9fb3c4;--line:#31485c;--a:#64aef0;--o:#f5a04f;--g:#55cf93;--r:#f47b82}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Cairo,Tahoma,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}
+h1{margin:8px 0;font-size:1.7rem}
+svg{display:block;width:100%;max-width:360px;margin:8px auto;fill:none;stroke-width:4}
+svg text{fill:var(--ink);stroke:none;font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+button{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--o)}
+nav button.on{border-color:var(--a);color:var(--a);font-weight:800}
+.q{background:var(--card);border-inline-start:6px solid var(--a);border-radius:10px;padding:14px;margin:14px 0}
+.en{direction:ltr;text-align:left}
+.opt{display:block;width:100%;margin:6px 0;text-align:left;direction:ltr}
+.ok{border-color:var(--g);color:var(--g);font-weight:800}
+.no{border-color:var(--r);color:var(--r)}
+.why{border-top:1px dashed var(--line);margin-top:8px;padding-top:8px;color:var(--mute)}
+.bar{height:8px;background:var(--line);border-radius:4px}.bar i{display:block;height:100%;width:0;background:var(--o);border-radius:4px}
+li{margin:6px 0}small{color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<h1>تحدي Transmission Media</h1>
+<svg viewBox="0 0 360 50" aria-hidden="true"><path stroke="var(--a)" d="M0 10C30 10 30 40 60 40S90 10 120 10s30 30 60 30 30-30 60-30 30 30 60 30 30-30 60-30"/><path stroke="var(--o)" d="M0 40C30 40 30 10 60 10s30 30 60 30 30-30 60-30 30 30 60 30 30-30 60-30 30 30 60 30"/></svg>
+<p>لو تايه، ابدأ بالملخص، وبعدين حل قسم قسم. كل إجابة وراها شرح.</p>
+<nav id="nav"></nav>
+<div class="bar"><i id="bar"></i></div>
+<p id="score" aria-live="polite"></p>
+<div id="list"></div>
+</main>
+<script>
+const S=['الملخص','الأساسيات','Twisted pair','Coaxial','Fiber','Wireless','أغلاطي'];
+const F={
+t:`<svg viewBox="0 0 300 150"><path stroke="var(--line)" d="M0 70H300"/><path stroke="var(--mute)" stroke-dasharray="4" d="M150 5V140"/><path stroke="var(--a)" d="M115 135L150 70L175 10"/><path stroke="var(--o)" d="M55 130L150 70H285"/><path stroke="var(--g)" d="M10 100L150 70L290 100"/><text x="180" y="18">A</text><text x="280" y="60">B</text><text x="280" y="120">C</text><text x="5" y="20">Cladding</text><text x="200" y="145">Core</text></svg>`,
+m:`<svg viewBox="0 0 300 100"><path stroke="var(--line)" d="M0 10H300M0 90H300"/><path stroke="var(--a)" d="M0 50L40 12L120 88L200 12L280 88L300 70"/><path stroke="var(--o)" d="M0 50H300"/><text x="240" y="40">Y</text><text x="135" y="35">X</text></svg>`,
+w:`<svg viewBox="0 0 300 100"><text x="125" y="15">Noise</text><path stroke="var(--mute)" stroke-dasharray="4" d="M150 20L90 45M150 20L210 45"/><path stroke="var(--a)" d="M0 50H300"/><path stroke="var(--o)" d="M0 85H300"/><text x="5" y="42">Wire 1</text><text x="5" y="77">Wire 2</text></svg>`};
+/* [section, question, [correct, wrong...], explanation, figure] */
+const Q=[
+[1,'A company has perfect Physical Layer standards (voltage, timing) but no cable and no wireless signal path. What happens?',['No communication: there is no medium','Data moves using the standards alone','Only digital data is sent','The Data Link layer replaces the medium'],'الـ Physical layer بيحدد القواعد بس، لكن الـ medium هو الطريق الفعلي (Layer Zero).'],
+[1,'Which is UNGUIDED?',['Infrared','Optical fiber','Coaxial','STP'],'Unguided يعني من غير موصّل مادي. الفايبر guided رغم إنه بيستخدم ضوء.'],
+[1,'True or False: every guided medium carries electrical current.',['False','True'],'الفايبر guided بس بينقل نبضات ضوء.'],
+[1,'Order by INCREASING frequency.',['Radio, Microwave, Infrared, Visible','Infrared, Radio, Microwave, Visible','Visible, Infrared, Microwave, Radio','Microwave, Radio, Visible, Infrared'],'والـ wavelength بيمشي بالعكس: الراديو أطول موجة.'],
+[1,'As frequency increases, wavelength...',['decreases','increases','stays constant','becomes zero'],'علاقة عكسية.'],
+[2,'Parallel wires: V1=5 V, V2=0 V. Noise adds 3 V to wire 1 and 1 V to wire 2. What does the receiver read?',['7 V','5 V','9 V','4 V'],'(5+3) − (0+1) = 7. الضوضاء مش متساوية فمااتلغتش.','w'],
+[2,'Same signal, but the wires are twisted and each picks up 3 V of noise. Received voltage?',['5 V','8 V','11 V','2 V'],'(5+3) − (0+3) = 5. ده الـ Common Mode Rejection.'],
+[2,'Differential signaling: wire 1 = +2 V, wire 2 = −2 V. Both get +1.5 V noise. Received V1 − V2?',['4 V','7 V','1 V','5.5 V'],'3.5 − (−0.5) = 4. لاحظ علامة السالب.'],
+[2,'The main reason for twisting is to...',['give both wires about equal noise exposure','increase the copper thickness','stop all attenuation','convert noise into data'],'اللف بيبدّل مين الأقرب لمصدر الضوضاء.'],
+[2,'Signals leaking from one pair into the next pair is called...',['Crosstalk','Attenuation','Refraction','Modal dispersion'],'Attenuation = ضعف الإشارة، Crosstalk = تداخل من سلك مجاور.'],
+[2,'A factory full of large motors needs cabling. Best choice from twisted pair?',['STP','UTP','Cat 1','Any, shielding has no effect'],'الـ shield شغال كأنه Faraday cage ضد الـ EMI.'],
+[2,'A small office wants cheap, flexible, easy cabling with little noise. Choose:',['UTP','STP','RG-11','Single-mode fiber'],'UTP أرخص وأخف وأسهل.'],
+[2,'According to the lecture, which supports Gigabit Ethernet as an improvement over Cat 5?',['Cat 5e','Cat 3','Cat 4','Cat 1'],'e يعني Enhanced، وبيقلل الـ crosstalk.'],
+[2,'Which category shields each pair AND the whole cable?',['Cat 7','Cat 5e','Cat 6','Cat 3'],'Cat 7 (SSTP) لحد 600 MHz.'],
+[2,'Which has the LOWEST attenuation at the same frequency and length?',['18 gauge','22 gauge','24 gauge','26 gauge'],'فخ: رقم الـ gauge الأقل معناه سلك أتخن ومقاومة أقل.'],
+[2,'In 100Base-T, what do "100", "Base" and "T" mean?',['100 Mbps, baseband, twisted pair','100 MHz, broadband, terminator','100 m, baseband, T connector','100 Mbps, broadband, telephone'],'احفظ التلات أجزاء.'],
+[2,'The RJ45 connector has how many pins?',['8','4','6','9'],'8 pins وفيه tab بلاستيك يمنع التركيب بالعكس.'],
+[3,'The outer metal shield of a coaxial cable does what?',['Blocks noise and acts as the second conductor','Only holds the cable shape','Carries light','Only insulates the core'],'ليه وظيفتين: حماية + ground يكمّل الدايرة.'],
+[3,'Order coax layers from the CENTER outward.',['Core, dielectric, shield, jacket','Core, shield, dielectric, jacket','Shield, core, jacket, dielectric','Dielectric, core, shield, jacket'],'السلك، العازل، الشبكة المعدنية، الغلاف.'],
+[3,'A bus network on coax has no terminator at one end. Result?',['Signals reflect back and collide with new data','The speed doubles','The cable becomes STP','Nothing changes'],'الـ terminator بيمتص الإشارة في آخر السلك.'],
+[3,'You install cable internet and satellite TV at home. Which cable?',['RG-6 (75 Ω)','RG-58 (50 Ω)','RG-8 (50 Ω)','Cat 3'],'RG-6 للـ satellite والـ cable internet.'],
+[3,'Which pair is correct?',['RG-58: 10Base2, 50 Ω','RG-59: 10Base5, 50 Ω','RG-11: Thin Ethernet, 75 Ω','RG-8: CATV, 75 Ω'],'Thin = RG-58، وThick (10Base5) = RG-8.'],
+[3,'Which connector locks with a quick twist?',['BNC','RJ45','F-type','SC'],'BNC للكاميرات والـ LANs. الـ F-type بيتربط بسن (قلاووظ) للتلفزيون.'],
+[4,'Light moves in a material at 2×10⁸ m/s (c = 3×10⁸). Refractive index?',['1.5','0.67','6','1.0'],'n = c/v = 3/2 = 1.5.'],
+[4,'Which has the fastest light? Air n=1.00, Water n=1.33, Glass n=1.50',['Air','Water','Glass','All equal'],'v = c/n، كل ما n تكبر السرعة تقل.'],
+[4,'Approximate speed of light in water (n = 1.33)?',['2.26×10⁸ m/s','3.99×10⁸ m/s','1.33×10⁸ m/s','3×10⁸ m/s'],'3 ÷ 1.33 ≈ 2.26.'],
+[4,'For total internal reflection you need:',['denser to less dense, angle above critical','less dense to denser, angle above critical','denser to less dense, angle below critical','any direction at zero angle'],'شرطين مع بعض. الزاوية بتتقاس من الـ normal.'],
+[4,'Critical angle = 80°. A ray hits the boundary at 72° from the normal. It will:',['refract into the cladding','totally reflect','travel along the boundary','stop'],'72 أقل من 80 يبقى refraction.'],
+[4,'In the figure, which ray shows total internal reflection?',['C','A','B','None'],'A خرج (refraction)، B ماشي على الحد (critical)، C رجع جوه.','t'],
+[4,'An engineer makes the cladding index HIGHER than the core. What happens?',['Total internal reflection is lost and light leaks','Reflection gets stronger','Light goes faster in the core','It becomes single-mode'],'لازم n cladding أقل من n core.'],
+[4,'In the figure, path X compared with path Y:',['is longer, so it arrives later','is shorter, so it arrives first','arrives at the same time','carries electricity'],'في step-index السرعة ثابتة، فالطريق المتعرج يتأخر: Modal dispersion.','m'],
+[4,'Why does graded-index reduce distortion?',['Outer rays travel faster in less dense glass','It removes the cladding','All rays take the exact same path','It uses copper'],'الأشعة البرّانية طريقها أطول بس أسرع، فيوصلوا تقريبًا مع بعض.'],
+[4,'A link between two cities needs very little distortion. Choose:',['Single-mode fiber','Multimode step-index','Multimode graded-index','UTP'],'core ضيق جدًا (9 µm) وشعاع قريب من الأفقي.'],
+[4,'A fiber is labeled 50/125 µm. What is it?',['Multimode: core 50, cladding 125','Single-mode: core 125','Core 125, cladding 50','50 m long, 125 MHz'],'الرقم الأول قطر الـ core والتاني الـ cladding.'],
+[4,'Fiber runs beside high-voltage lines. Effect of their EMI on the signal?',['Essentially none','Severe crosstalk','Voltage doubles','Needs a BNC terminator'],'الضوء مش بيتأثر بالمجال الكهرومغناطيسي.'],
+[5,'Low-frequency waves that follow the earth curvature use:',['Ground propagation','Sky propagation','Line-of-sight','Total internal reflection'],'Ground: أقل من 2 MHz.'],
+[5,'A 10 MHz signal reaches far away by bouncing off the ionosphere. This is:',['Sky propagation','Ground propagation','Line-of-sight','Infrared'],'Sky: من 2 لـ 30 MHz.'],
+[5,'A 100 MHz signal uses which method?',['Line-of-sight','Ground','Sky','Guided'],'فوق 30 MHz يبقى line-of-sight.'],
+[5,'A 2.4 GHz signal is classified as:',['Microwave','Radio wave','Infrared','Visible light'],'Radio: 3 kHz–1 GHz، Microwave: 1–300 GHz.'],
+[5,'Two buildings use dish antennas. A new tower blocks the view. Why does the link suffer?',['Microwaves need aligned line-of-sight','Microwaves are omnidirectional','Dishes only send infrared','The ionosphere closed'],'Microwaves اتجاهها واحد ومش بتخترق المباني كويس.'],
+[5,'Listeners all around a station receive it without aiming antennas because radio is:',['Omnidirectional','Unidirectional','Guided','Line-only'],'بيتبعت في كل الاتجاهات.'],
+[5,'Two neighboring rooms use similar systems and must NOT interfere. Best choice:',['Infrared','Radio','Coax bus without terminator','Sky propagation'],'IR مش بيعدّي الحيطان.'],
+[5,'Why is infrared poor outdoors?',['Sunlight contains infrared that interferes','It penetrates too many walls','It needs the ionosphere','It is below 3 kHz'],'إشعاع الشمس بيشوّش عليه.'],
+[1,'Which pairing of medium and signal is correct?',['Metallic cable: electrical current','Fiber: electrical current','Free space: light pulses in glass','Coax: electromagnetic waves in free space'],'معدن = كهربا، فايبر = ضوء، هوا = موجات كهرومغناطيسية.'],
+[1,'Which is part of unguided free space?',['Air, vacuum or water','Copper only','Glass core only','Coax dielectric'],'الـ free space يشمل الهوا والفراغ والمية.'],
+[2,'Structure of a twisted pair:',['Two insulated copper conductors twisted helically','One core inside a metal shield','Glass core and cladding','Two bare wires kept parallel'],'وسلك منهم بيشيل الإشارة والتاني ground أو عكس الإشارة.'],
+[2,'EIA classifies UTP categories based on:',['Bandwidth, attenuation and crosstalk resistance','Color, price and weight','Connector shape only','Impedance and RG rating'],'دي مقاييس الأداء في سلايد 18.'],
+[2,'What improves Cat 6 and 6a for higher frequencies?',['Better insulation and tighter twists','A glass core','Removing the twists','A BNC connector'],'لف أضيق = مقاومة أحسن للتداخل.'],
+[2,'In the slide 19 table, which match is correct?',['Cat 1: telephone, Cat 2: T-1 lines','Cat 1: Token Ring, Cat 2: telephone','Cat 3: T-1 lines, Cat 4: telephone','Cat 4: telephone, Cat 5: Token Ring'],'وبعدهم Cat 3: LANs (10)، Cat 4: Token Ring (20)، Cat 5: LANs (100).'],
+[2,'Twisted-pair attenuation rises sharply above which frequency?',['100 kHz','100 MHz','1 GHz','3 kHz'],'عشان كده المسافات الطويلة محتاجة repeaters.'],
+[2,'The telephone local loop and DSL usually run over:',['Twisted pair','Free space','RG-58','Single-mode fiber'],'الـ local loop بيوصل البيت بالسنترال.'],
+[2,'Which list is Legacy, Fast, then Gigabit Ethernet?',['10Base-T, 100Base-T, 1000Base-T','100Base-T, 10Base-T, 1000Base-T','1000Base-T, 100Base-T, 10Base-T','10Base2, 10Base5, 10Base-T'],'10 ثم 100 ثم 1000 Mbps.'],
+[3,'Compared with twisted pair, coax mainly offers:',['A higher frequency range and bandwidth','Light transmission','No attenuation at all','Wireless access'],'عشان كده مناسب للـ cable TV والـ broadband.'],
+[3,'RG ratings define a cable by its:',['Impedance and gauge','Color and length','Data rate and price','Core density'],'RG = Radio Government، معيار عسكري قديم.'],
+[3,'A long-distance CATV backbone would use:',['RG-11','RG-58','Cat 2','RG-8 for Thin Ethernet'],'RG-11 (75 Ω) للمسافات الطويلة.'],
+[3,'A very long coax run has too much signal loss. What helps?',['Repeaters or amplifiers','A shorter jacket color','Removing the shield','Higher frequency'],'ورفع التردد بيزوّد الـ attenuation.'],
+[3,'Which is a historical or current coax application?',['Telephone networks and CATV','IrDA','Remote controls','Total wireless links'],'كمان Ethernet القديم 10Base2 و10Base5.'],
+[4,'Which devices send and receive in the fiber figure?',['Laser diode and photodetector','BNC and terminator','Antenna and dish','RJ45 and repeater'],'الليزر يحوّل الكهربا لضوء، والـ photodetector يرجّعها.'],
+[4,'Core and cladding are typically made of:',['Ultra-pure glass or plastic','Copper or aluminium','Foil or braid','Air or water'],'طبقتين متحدتين المركز.'],
+[4,'A ray hits exactly at the critical angle. It:',['travels along the boundary','reflects totally','goes straight back','is absorbed by copper'],'أقل: refraction، يساوي: على الحد، أكبر: انعكاس كلي.'],
+[4,'The core of a step-index fiber has:',['uniform density with an abrupt change at the cladding','density decreasing gradually from the center','lower index than cladding','no cladding'],'أما graded-index فالكثافة بتقل بالتدريج.'],
+[5,'The usable spectrum for telecommunications in the lecture is:',['3 kHz to 900 THz','1 GHz to 300 GHz','3 kHz to 1 GHz','300 GHz to 400 THz'],'ده النطاق الكلي في سلايد 55.'],
+[5,'Which match is correct?',['Remote control: infrared','AM/FM radio: infrared','Satellite: ground propagation','IrDA: microwave'],'Radio: AM/FM وTV والملاحة. Microwave: موبايل وأقمار وWi-Fi. IR: ريموت وIrDA.'],
+[1,'A transmission medium is:',['any physical or non-physical entity that carries signals from source to destination','only a copper wire','the software that creates data','a standard for voltage levels only'],'ممكن يكون سلك أو هوا.'],
+[1,'Where do transmission media sit?',['Below the Physical layer','Above the Data Link layer','Inside the Network layer','At the Application layer'],'عشان كده اسمها Layer Zero.'],
+[1,'Which is inside the communication ranges of the spectrum figure?',['Visible light','Gamma rays','X-rays','UV'],'من الراديو لحد الضوء المرئي.'],
+[2,'The most widely deployed cabling in networking is:',['UTP','STP','RG-11','RG-8'],'زي كابلات الـ Ethernet.'],
+[2,'The STP shield is typically:',['metal foil or braided mesh','glass cladding','plastic only','a second jacket of rubber'],'حوالين كل pair أو الكابل كله.'],
+[2,'Compared with UTP, STP is:',['heavier and more expensive','lighter and cheaper','lighter but more expensive','heavier but cheaper'],'حماية أعلى قصاد وزن وتكلفة.'],
+[2,'The "keyed" plastic tab of RJ45:',['ensures correct orientation and locks it','shields against EMI','absorbs reflections','adds two more pins'],'بيتركب في اتجاه واحد.'],
+[2,'Which gauge has a diameter of 0.0201 inch?',['24','18','22','26'],'18: 0.0403، 22: 0.0232، 24: 0.0201، 26: 0.0159.'],
+[2,'Twisted-pair quality is mainly measured by attenuation relative to:',['frequency and distance','color and weight','connector and price','voltage and shape'],'سلايد 22.'],
+[3,'BNC stands for:',['Bayonet Neill-Concelman','Basic Network Cable','Braided Null Connector','Broadband Node Coupler'],'بيتقفل بلفة سريعة.'],
+[3,'Coax attenuation depends on:',['conductor size, insulation, frequency and length','jacket color only','connector brand only','the number of users only'],'سلايد 36.'],
+[4,'Refraction happens because light:',['changes speed between media of different refractive index','turns into electricity','stops at every boundary','loses all its energy'],'وفي الوسط المنتظم بيمشي في خط مستقيم.'],
+[4,'Without the cladding, light would:',['leak out of the core, causing signal loss','travel faster with no loss','become a radio wave','reflect twice as strongly'],'وبرّه الـ cladding فيه طبقات حماية.'],
+[4,'Single-mode fiber is described by the lecture as:',['small core, lower density, highly focused source','wide core, many paths','graded density, very wide core','copper core with a shield'],'الأشعة قريبة من الأفقي فالتشويه تقريبًا معدوم.'],
+[5,'Why do microwave links put repeaters on towers or hilltops?',['To keep line-of-sight','To reflect off the ionosphere','To follow the ground','To block sunlight'],'لأنها مش بتمشي مع انحناء الأرض.']];
+let tab=0,ans=[];
+const wrong=i=>ans[i]!==undefined&&ans[i]!==0;
+const order=Q.map(q=>q[2].map((_,i)=>i).sort(()=>Math.random()-.5));
+const SUM=`<div class="q"><ul>
+<li><b>الفكرة:</b> الـ medium هو الطريق اللي الإشارة بتمشي فيه. Guided (سلك) أو Unguided (هوا).</li>
+<li><b>Twisted pair:</b> سلكين ملفوفين عشان الضوضاء تأثر عليهم بالتساوي، والمستقبل يطرحهم فتتلغي. UTP من غير درع، STP بدرع.</li>
+<li><b>Coaxial:</b> سلك في النص، حواليه عازل، وبعده درع. تردده أعلى من الـ twisted pair.</li>
+<li><b>Fiber:</b> ضوء بيفضل محبوس في الـ core بالانعكاس الكلي. Multimode لمسافات قصيرة، وSingle-mode للطويلة.</li>
+<li><b>Wireless:</b> Radio في كل الاتجاهات، Microwave موجّه، Infrared جوه الأوضة بس.</li></ul>
+<p><b>خد بالك:</b> جدول سلايد 19 كاتب Cat 5e = 125 وCat 7 = 600 تحت "Data rate Mbps"، وده بيتعارض مع سلايد 18 (5e يدعم 1000 Mbps وCat 7 يدعم 10 Gbps). أرقام زي 600 هي تردد بالـ MHz. اسأل الدكتورة هتعتمد أنهي.</p></div>`;
+function draw(){
+nav.innerHTML=S.map((s,i)=>`<button class="${i==tab?'on':''}" onclick="tab=${i};draw()">${s}</button>`).join('')+'<button onclick="ans=[];draw()">ابدأ من الأول</button>';
+const done=Q.filter((_,i)=>ans[i]!==undefined).length,right=ans.filter(a=>a===0).length;
+score.textContent=`حليت ${done} من ${Q.length}، الصح ${right}`;
+bar.style.width=done/Q.length*100+'%';
+if(!tab){list.innerHTML=SUM;return}
+list.innerHTML=Q.map((q,i)=>{
+if(tab<6?q[0]!=tab:!wrong(i))return'';
+const a=ans[i],d=a!==undefined;
+return`<section class="q"><p class="en"><b>${i+1}. ${q[1]}</b></p>${q[4]?F[q[4]]:''}${order[i].map(j=>`<button class="opt ${d&&j===0?'ok':d&&j===a?'no':''}" ${d?'disabled':''} onclick="ans[${i}]=${j};draw()">${d&&j===0?'✓ ':d&&j===a?'✗ ':''}${q[2][j]}</button>`).join('')}${d?`<div class="why">${a===0?'صح.':'غلط.'} ${q[3]}</div>`:''}</section>`}).join('')||'<p>مفيش أغلاط لسه. حل شوية أسئلة وارجع هنا.</p>';
+}
+draw();
+</script>
+</body>
+</html>
